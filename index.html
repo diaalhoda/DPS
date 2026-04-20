@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DPS | الصيدلية الرقمية</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet CSS و JavaScript للمكتبة التفاعلية للخرائط -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Turf.js لحساب المسافات بين نقطتين -->
+    <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">
+        <i class="fas fa-hand-holding-medical"></i>
+        <i class="fas fa-capsules"></i>
+    </div>
+    <div class="splash-title">DPS</div>
+    <div class="splash-sub">Digital Pharmacy · Simulation & Services</div>
+</div>
+
+<div class="app-container">
+    <!-- الشاشة الرئيسية -->
+    <div id="homePanel" class="panel active">
+        <div class="header-card" style="justify-content: center;">
+            <div class="logo-area" style="text-align: center;">
+                <h1>Digital pharmacy <span style="color:#2a9d8f;">(simulation & services)</span></h1>
+                <p>محاكاة التدريب الصيدلاني العملي وخدمات صيدلانية للمواطنين</p>
+            </div>
+        </div>
+        <div class="two-gates">
+            <div class="gate-card pharmacist-gate" id="pharmacistGateBtn">
+                <div class="gate-img">
+                    <img src="https://i.ibb.co/Gms466M/Whats-App-Image-2026-04-17-at-5-36-54-PM.jpg" alt="Student Image" height="400" width="400">
+                </div>
+                <h2>أنا صيدلاني</h2>
+                <p>محاكاة ذكية: سيناريوهات فورية، تقييم تلقائي، وتتبع النقاط</p>
+            </div>
+            <div class="gate-card citizen-gate" id="citizenGateBtn">
+                <img src="https://i.ibb.co/1t2SP7FN/Whats-App-Image-2026-04-17-at-5-37-03-PM.jpg" alt="Student Image" height="400" width="400">
+                <h2>أنا مواطن</h2>
+                <p>خدمات ذكية: بحث صوتي، مسح باركود، استشارة ذكية للمعلومات الدوائية</p>
+            </div>
+        </div>
+        <footer style="color: white;">✨ منصة تدعم التميز الصيدلاني وخدمة المجتمع ✨</footer>
+    </div>
+
+    <!-- قسم الصيدلاني - القائمة الرئيسية -->
+    <div id="pharmacistPanel" class="panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-flask"></i> منصة التدريب الصيدلاني</h1>
+                <p>اختر المجال التدريبي</p>
+            </div>
+            <button class="home-btn" id="backHomeFromPharmacistMenu"><i class="fas fa-home"></i> الرئيسية</button>
+        </div>
+
+        <div class="pharmacist-services-menu" style="display: flex; flex-direction: column; gap: 25px; max-width: 600px; margin: 40px auto;">
+            <div class="service-card" id="goToVirtualPharmacy">
+                <div class="service-icon"><i class="fas fa-store"></i></div>
+                <h3>الصيدلية الافتراضية</h3>
+                <p>تعرف على الأدوية وأرفف الصيدلية التفاعلية</p>
+            </div>
+            <div class="service-card" id="goToSimulation">
+                <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                <h3>محاكاة الأنظمة السريرية</h3>
+                <p>حلل سيناريوهات سريرية ذكية، واحصل على تقييم فوري، وتابع تقدمك</p>
+            </div>
+            <div class="service-card" id="goToQuiz">
+                <div class="service-icon"><i class="fas fa-brain"></i></div>
+                <h3>اختبار المعرفة الدوائية</h3>
+                <p>اختبر معلوماتك عن الأدوية عبر أسئلة عشوائية من قاعدة البيانات</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الفرعية: الصيدلية الافتراضية -->
+    <div id="pharmacistVirtualPanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-store"></i> الصيدلية الافتراضية</h1>
+                <p>قاعدة بيانات شاملة للأدوية <span id="drugsCountStatus" style="font-size: 0.9rem;"></span></p>
+            </div>
+            <button class="home-btn back-to-pharmacist-menu"><i class="fas fa-arrow-right"></i> العودة للقائمة</button>
+        </div>
+        <div class="feature-card" style="max-width: 1200px; margin: 0 auto;">
+            <div id="filterContainer"></div>
+            <div id="virtualPharmacyContainer" style="max-height: 550px; overflow-y: auto; padding: 10px;">
+                <div style="text-align: center; color: #7f8c8d;">📦 جاري تحميل قاعدة البيانات...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الفرعية: محاكاة الأنظمة السريرية -->
+    <div id="pharmacistSimulationPanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-microscope"></i> محاكاة الأنظمة السريرية</h1>
+                <p>اختر نظاماً طبياً لبدء السيناريو</p>
+            </div>
+            <button class="home-btn back-to-pharmacist-menu"><i class="fas fa-arrow-right"></i> العودة للقائمة</button>
+        </div>
+
+        <div class="skill-track" style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between;">
+                <h3><i class="fas fa-chart-line"></i> تطور المهارات</h3>
+                <span id="xpPoints">0</span> نقطة تدريب
+            </div>
+            <div class="progress-bar-bg"><div class="progress-fill" id="skillProgressFill" style="width:0%"></div></div>
+            <p style="margin-top: 8px;">✨ أحرز نقاطاً بالضغط على "محاكاة" لكل نظام طبي ✨</p>
+        </div>
+
+        <div class="systems-grid" id="systemsGrid"></div>
+
+        <div class="scenario-preview" id="scenarioDisplay">
+            <i class="fas fa-comment-medical"></i> <strong>سيناريو المحاكاة:</strong>
+            <p id="scenarioText">اختر أحد الأنظمة أعلاه لبدء محاكاة سريرية تفاعلية (تفاعلات دوائية، حالات مرضية، توصيات).</p>
+        </div>
+
+        <div id="scenarioContainer" style="margin-top: 30px;"></div>
+    </div>
+
+    <!-- الصفحة الفرعية: اختبار المعرفة الدوائية -->
+    <div id="pharmacistQuizPanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-brain"></i> اختبار المعرفة الدوائية</h1>
+                <p>أسئلة عشوائية مستخلصة من قاعدة بيانات الأدوية</p>
+            </div>
+            <button class="home-btn back-to-pharmacist-menu"><i class="fas fa-arrow-right"></i> العودة للقائمة</button>
+        </div>
+        <div class="feature-card" style="max-width: 800px; margin: 0 auto;">
+            <div id="quizSection"></div>
+        </div>
+    </div>
+
+    <!-- قسم المواطن - القائمة الرئيسية -->
+    <div id="citizenPanel" class="panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-hands-helping"></i> خدمات صيدلانية للمواطن</h1>
+                <p>اختر الخدمة التي تريدها</p>
+            </div>
+            <button class="home-btn" id="backHomeFromCitizen"><i class="fas fa-home"></i> الرئيسية</button>
+        </div>
+
+        <div class="citizen-services-menu">
+            <div class="service-card" id="goToVoiceService">
+                <div class="service-icon"><i class="fas fa-microphone-alt"></i></div>
+                <h3>البحث الصوتي عن الدواء</h3>
+                <p>انطق اسم الدواء واحصل على معلومات فورية مسموعة</p>
+            </div>
+            <div class="service-card" id="goToBarcodeService">
+                <div class="service-icon"><i class="fas fa-barcode"></i></div>
+                <h3>قارئ الباركود الذكي</h3>
+                <p>امسح علبة الدواء لتعرف طريقة الاستخدام والسعر والتحذيرات</p>
+            </div>
+            <div class="service-card" id="goToChatService">
+                <div class="service-icon"><i class="fas fa-robot"></i></div>
+                <h3>المساعد الصيدلاني (Chatbot)</h3>
+                <p>اسأل عن التفاعلات الدوائية، الجرعات، وسلامة الأدوية</p>
+            </div>
+            <div class="service-card" id="goToPharmacyService">
+                <div class="service-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>أقرب صيدلية</h3>
+                <p>اعثر على أقرب صيدلية من موقعك الحالي واحصل على الاتجاهات</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحات الفرعية لقسم المواطن -->
+    <div id="citizenVoicePanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area"><h1><i class="fas fa-microphone-alt"></i> البحث الصوتي</h1><p>تحدث باسم الدواء</p></div>
+            <button class="home-btn back-to-citizen-menu"><i class="fas fa-arrow-right"></i> العودة للخدمات</button>
+        </div>
+        <div class="feature-card" style="max-width: 600px; margin: 0 auto;">
+            <button id="voiceSearchBtn" class="voice-btn"><i class="fas fa-microphone"></i></button>
+            <p>انقر الميكروفون وانطق اسم الدواء (مثل: باراسيتامول، ليبريد)</p>
+            <div id="voiceResult" style="background:#f0f2f5; border-radius:24px; padding:12px; margin-top:12px;"></div>
+            <button id="speakVoiceResultBtn" class="secondary-btn"><i class="fas fa-volume-up"></i> استماع إلى النتيجة</button>
+        </div>
+    </div>
+
+    <div id="citizenBarcodePanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area"><h1><i class="fas fa-barcode"></i> قارئ الباركود</h1><p>امسح علبة الدواء</p></div>
+            <button class="home-btn back-to-citizen-menu"><i class="fas fa-arrow-right"></i> العودة للخدمات</button>
+        </div>
+        <div class="feature-card" style="max-width: 600px; margin: 0 auto;">
+            <button id="startBarcodeBtn" class="primary-btn"><i class="fas fa-camera"></i> مسح علبة الدواء</button>
+            <div id="barcode-result"><p>🔍 النتيجة: انتظر المسح الضوئي...</p></div>
+        </div>
+    </div>
+
+    <div id="citizenChatPanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area"><h1><i class="fas fa-robot"></i> المساعد الصيدلاني</h1><p>اسأل عن أي دواء أو حالة</p></div>
+            <button class="home-btn back-to-citizen-menu"><i class="fas fa-arrow-right"></i> العودة للخدمات</button>
+        </div>
+        <div class="feature-card" style="max-width: 700px; margin: 0 auto;">
+            <div class="chat-messages" id="chatBox"><div><i class="fas fa-robot"></i> مرحباً! اسأل عن دواء، تفاعلات، جرعة الأطفال، أو الحمل.</div></div>
+            <div class="chat-input-area"><input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..."><button id="sendChatBtn" class="send-btn"><i class="fas fa-paper-plane"></i></button></div>
+            <button id="readLastResponseBtn" class="secondary-btn"><i class="fas fa-ear-listen"></i> استماع إلى آخر رد</button>
+        </div>
+    </div>
+
+    <div id="citizenPharmacyPanel" class="panel sub-panel">
+        <div class="header-card">
+            <div class="logo-area">
+                <h1><i class="fas fa-map-marker-alt"></i> أقرب صيدلية</h1>
+                <p>اعثر على أقرب صيدلية من موقعك</p>
+            </div>
+            <button class="home-btn back-to-citizen-menu"><i class="fas fa-arrow-right"></i> العودة للخدمات</button>
+        </div>
+        <div class="feature-card" style="max-width: 800px; margin: 0 auto;">
+            <button id="findNearbyPharmaciesBtn" class="primary-btn"><i class="fas fa-location-dot"></i> اعثر على الصيدليات القريبة</button>
+            <div id="pharmacyMap" style="height: 400px; margin-top: 20px; border-radius: 24px; display: none;"></div>
+            <div id="pharmacyList" style="margin-top: 20px;"></div>
+            <div id="locationStatus"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript files -->
+<script src="js/data.js"></script>
+<script src="js/pharmacist.js"></script>
+<script src="js/citizen.js"></script>
+<script src="js/virtualPharmacy.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/simulation.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

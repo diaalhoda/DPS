@@ -1,0 +1,831 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #e6f4ff;
+    color: #1a2c3e;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* خلفية متحركة للشاشة الرئيسية */
+/* ============================================
+   خلفية احترافية باللون الأزرق مع حركات واضحة
+   ============================================ */
+
+/* طبقة الخلفية الرئيسية - تدرج أزرق متحرك */
+.home-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    background: linear-gradient(135deg, #0a2e5c, #0f3b6f, #1a5a8a, #0d47a1);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+}
+
+/* طبقة ثانية - دوائر ضبابية متحركة (تأثير عمق) */
+.bg-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: floatBlob 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 40vw;
+    height: 40vw;
+    background: #2a7faa;
+    top: -10%;
+    left: -10%;
+    animation-duration: 30s;
+}
+
+.blob-2 {
+    width: 50vw;
+    height: 50vw;
+    background: #1e5a8a;
+    bottom: -20%;
+    right: -10%;
+    animation-duration: 35s;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 35vw;
+    height: 35vw;
+    background: #3a9bd5;
+    top: 40%;
+    left: 30%;
+    animation-duration: 28s;
+    animation-delay: -10s;
+}
+
+.blob-4 {
+    width: 45vw;
+    height: 45vw;
+    background: #0d47a1;
+    bottom: 10%;
+    left: 20%;
+    animation-duration: 32s;
+    animation-delay: -15s;
+}
+
+/* ============================================
+   الأمواج المتحركة (حركة عمودية بارزة واحترافية)
+   ============================================ */
+.waves-bg {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    z-index: -1;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.waves-bg svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    animation: waveProfessional 4s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* الموجة الثانية (طبقة إضافية) */
+.waves-bg .wave-second {
+    opacity: 0.7;
+    animation: waveProfessionalSecond 5s ease-in-out infinite;
+    animation-delay: -1s;
+}
+
+/* الموجة الثالثة (لمسة إضافية) */
+.waves-bg .wave-third {
+    opacity: 0.3;
+    animation: waveProfessionalThird 6s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+/* ===== الحركات الاحترافية للأمواج ===== */
+@keyframes waveProfessional {
+    0% {
+        transform: translateY(0) scaleY(1);
+    }
+    30% {
+        transform: translateY(-12px) scaleY(1.02);
+    }
+    60% {
+        transform: translateY(5px) scaleY(0.98);
+    }
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+@keyframes waveProfessionalSecond {
+    0% {
+        transform: translateY(0) scaleY(1);
+    }
+    40% {
+        transform: translateY(8px) scaleY(0.97);
+    }
+    70% {
+        transform: translateY(-8px) scaleY(1.03);
+    }
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+@keyframes waveProfessionalThird {
+    0% {
+        transform: translateY(0) scaleY(1);
+    }
+    25% {
+        transform: translateY(-6px) scaleY(1.01);
+    }
+    50% {
+        transform: translateY(3px) scaleY(0.99);
+    }
+    75% {
+        transform: translateY(-3px) scaleY(1.01);
+    }
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+/* ===== الحركات الأساسية ===== */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(8%, 5%) scale(1.15); }
+}
+
+/* ============================================
+   العناصر الصيدلانية الإضافية (كبسولات، رموز)
+   ============================================ */
+.floating-capsules {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.capsule {
+    position: absolute;
+    opacity: 0.15;
+    animation: floatCapsule 20s infinite ease-in-out;
+}
+
+.capsule-1 {
+    width: 80px;
+    height: 40px;
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+    border-radius: 40px;
+    top: 15%;
+    left: 10%;
+    animation-duration: 22s;
+}
+
+.capsule-2 {
+    width: 100px;
+    height: 50px;
+    background: linear-gradient(90deg, #3498db, #2980b9);
+    border-radius: 50px;
+    top: 60%;
+    right: 8%;
+    animation-duration: 25s;
+    animation-delay: -5s;
+}
+
+.capsule-3 {
+    width: 60px;
+    height: 30px;
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    border-radius: 30px;
+    top: 75%;
+    left: 20%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+}
+
+.capsule-4 {
+    width: 120px;
+    height: 55px;
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    border-radius: 55px;
+    top: 30%;
+    right: 20%;
+    animation-duration: 28s;
+    animation-delay: -15s;
+}
+
+.capsule-5 {
+    width: 45px;
+    height: 22px;
+    background: linear-gradient(90deg, #9b59b6, #8e44ad);
+    border-radius: 22px;
+    top: 85%;
+    right: 35%;
+    animation-duration: 20s;
+    animation-delay: -8s;
+}
+
+.rx-symbol {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 60px;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
+    color: rgba(255, 255, 255, 0.08);
+    z-index: -1;
+    animation: pulseSymbol 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.medical-heart {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 50px;
+    color: rgba(255, 255, 255, 0.08);
+    z-index: -1;
+    animation: heartbeat 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatCapsule {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.1;
+    }
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.1;
+    }
+}
+
+@keyframes pulseSymbol {
+    0%, 100% {
+        opacity: 0.05;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.12;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.15);
+    }
+    35% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.1);
+    }
+    55% {
+        transform: scale(1);
+    }
+}
+
+/* باقي الأنماط العامة للموقع */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #e6f4ff;
+    color: #1a2c3e;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* أنماط إضافية للوحات والبطاقات... (تبقى كما هي دون تغيير) */
+
+/* Splash screen */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b2b40;
+    background-image: radial-gradient(circle at 20% 30%, #1c6e8f, #0a2e3f);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.6s ease;
+    color: white;
+}
+.splash-logo {
+    font-size: 5rem;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    animation: pulse 1.2s infinite;
+}
+.splash-logo i:first-child { color: #ffd966; margin-left: 10px; }
+.splash-logo i:last-child { color: #8bc34a; }
+.splash-title { font-size: 2rem; margin-top: 20px; font-weight: 700; }
+.splash-sub { font-size: 1rem; opacity: 0.9; margin-top: 8px; }
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.9;}
+    100% { transform: scale(1.08); opacity: 1;}
+}
+
+/* Panels */
+.panel { display: none; animation: fadeInUp 0.4s ease; }
+.panel.active { display: block; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Header & Cards */
+.header-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 48px;
+    padding: 20px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo-area h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f5c6b, #2b9b7a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.logo-area p { color: #4b6b7c; font-weight: 500; }
+.home-btn, .primary-btn, .secondary-btn, .send-btn {
+    font-family: 'Cairo', sans-serif;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.home-btn { background: #eef2f9; color: #1c6e8f; }
+.home-btn:hover, .primary-btn:hover { transform: scale(0.97); background: #cbe5f0; }
+.primary-btn { background: #219ebc; color: white; }
+.secondary-btn { background: #d9e6f2; color: #1c6e8f; }
+.send-btn { background: #2a9d8f; color: white; width: 60px; }
+
+/* Two gates */
+.two-gates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 50px;
+}
+.gate-card {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 56px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(106,191,154,0.4);
+}
+.gate-card:hover { transform: translateY(-8px); border-color: #6abf9a; }
+.gate-img { font-size: 5rem; margin-bottom: 20px; }
+.gate-card h2 { font-size: 2rem; margin: 15px 0; font-weight: 800; }
+.pharmacist-gate .gate-img { color: #2c7da0; }
+.citizen-gate .gate-img { color: #5fa8f3; }
+
+/* Systems grid */
+.systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+.system-card {
+    background: white;
+    border-radius: 28px;
+    padding: 18px;
+    border-right: 6px solid #7bc5ae;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.train-btn {
+    background: #e2f0ec;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1f6e5c;
+}
+.scenario-preview {
+    background: #f4fafd;
+    border-radius: 28px;
+    padding: 20px;
+    margin-top: 25px;
+}
+.skill-track {
+    background: white;
+    border-radius: 32px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+.progress-bar-bg {
+    background: #e0ece8;
+    border-radius: 40px;
+    height: 16px;
+}
+.progress-fill {
+    background: linear-gradient(90deg, #46b58b, #7ad0a8);
+    width: 0%;
+    height: 100%;
+    border-radius: 40px;
+}
+.virtual-shelf {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 15px 5px;
+}
+.med-item {
+    background: #fef9e6;
+    min-width: 110px;
+    border-radius: 28px;
+    text-align: center;
+    padding: 12px;
+}
+.feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+.feature-card {
+    flex: 1;
+    background: white;
+    border-radius: 36px;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+.voice-btn {
+    background: #2a9d8f;
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    margin: 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+}
+.chat-messages {
+    height: 250px;
+    overflow-y: auto;
+    background: #f2f6f9;
+    border-radius: 28px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+.chat-input-area input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdbe2;
+    font-family: 'Cairo', sans-serif;
+}
+@media (max-width: 780px) {
+    .header-card { flex-direction: column; text-align: center; }
+    .gate-card h2 { font-size: 1.5rem; }
+}
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #2f6b7c;
+}
+/* قائمة خدمات المواطن */
+.citizen-services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 600px;
+    margin: 40px auto;
+}
+.service-card {
+    background: white;
+    border-radius: 48px;
+    padding: 30px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(106,191,154,0.3);
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #2a9d8f;
+    box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+}
+.service-icon {
+    font-size: 3.5rem;
+    color: #2a9d8f;
+    margin-bottom: 15px;
+}
+.service-card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.service-card p {
+    color: #4b6b7c;
+    font-size: 1rem;
+}
+
+/* الصفحات الفرعية */
+.sub-panel .feature-card {
+    background: white;
+    border-radius: 48px;
+    padding: 35px;
+    text-align: center;
+}
+.back-to-citizen-menu {
+    background: #eef2f9;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.back-to-citizen-menu i {
+    margin-left: 0;
+    margin-right: 8px;
+}
+/* تحسين تنسيق البطاقات الرئيسية (أنا صيدلاني / أنا مواطن) */
+.two-gates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    margin-top: 50px;
+}
+
+.gate-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 500px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 56px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(106,191,154,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gate-img img,
+.gate-card > img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 28px;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.pharmacist-gate .gate-img,
+.citizen-gate .gate-img {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 700px) {
+    .two-gates {
+        flex-direction: column;
+        align-items: center;
+    }
+    .gate-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+/* ========================
+   تحسين واجهة شات بوت المواطن
+   ======================== */
+
+/* حاوية الشات بوت الرئيسية - تجعلها بملء الشاشة داخل القسم */
+.fullscreen-chat-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background: #f5f7fb;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* إذا كان داخل .sub-panel، نجعله يأخذ كل المساحة المتاحة */
+.sub-panel .chat-fullscreen {
+    height: calc(100vh - 80px);
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+}
+
+/* حاوية الرسائل - تأخذ كل المساحة وتسمح بالتمرير */
+.chat-messages-full {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8fafc;
+}
+
+/* رسالة المستخدم */
+.chat-message-user {
+    align-self: flex-end;
+    background: #2a9d8f;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 24px 24px 4px 24px;
+    max-width: 75%;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+/* رسالة البوت */
+.chat-message-bot {
+    align-self: flex-start;
+    background: white;
+    color: #1e2a3a;
+    padding: 10px 16px;
+    border-radius: 24px 24px 24px 4px;
+    max-width: 75%;
+    word-wrap: break-word;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-size: 0.95rem;
+}
+
+/* حاوية الإدخال */
+.chat-input-full {
+    padding: 16px 20px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.chat-input-full input {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 40px;
+    border: 1px solid #cbd5e1;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.chat-input-full input:focus {
+    border-color: #2a9d8f;
+    box-shadow: 0 0 0 2px rgba(42,157,143,0.2);
+}
+
+.chat-input-full button {
+    background: #2a9d8f;
+    border: none;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input-full button:hover {
+    background: #21867a;
+    transform: scale(1.02);
+}
+
+/* أزرار إضافية */
+.chat-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.chat-actions button {
+    background: #eef2f9;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #2c3e50;
+    transition: 0.2s;
+}
+
+.chat-actions button:hover {
+    background: #d9e6f2;
+}
+
+/* مؤشر الكتابة */
+.typing-indicator {
+    display: inline-block;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    color: #6c7a89;
+}
+
+.typing-indicator span {
+    animation: blink 1.4s infinite;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
